@@ -57,3 +57,14 @@ cat /etc/alpine-release
 
 2. **Lister les fichiers dans le conteneur** :
 ```
+ls -l
+```
+**Résultat attendu** : Une liste minimale de fichiers et dossiers du conteneur.
+3. **Tester une commande de base comme echo** :
+```
+echo "Hello, Play with Docker!"
+```
+Pourquoi utiliser Alpine ?
+* **Taille réduite** : Seulement 5 MB, idéale pour les tests rapides.
+* **Simplicité**: Fournit un environnement minimaliste parfait pour expérimenter avec Docker.
+* **Compatibilité** : Fonctionne bien sur des plateformes limitées comme Play with Docker.
