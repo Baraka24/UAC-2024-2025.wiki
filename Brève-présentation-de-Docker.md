@@ -19,16 +19,9 @@ docker pull <nom_de_l_image>
 
 *Exécution d'un conteneur*
 Pour exécuter un conteneur à partir d'une image, utilisez :
-bash
+```bash
 docker run -d -p 80:80 <nom_de_l_image>
-
-
-*Personnalisation d'un conteneur*
-Pour personnaliser un conteneur, vous pouvez créer un `Dockerfile` qui définit les étapes de construction de votre image. Voici un exemple simple :
-dockerfile
-FROM php:7.4-apache
-COPY . /var/www/html/
-
+```
 
 *Outils Gratuits en Ligne*
 Voici quelques outils gratuits en ligne pour travailler avec Docker :
@@ -36,17 +29,31 @@ Voici quelques outils gratuits en ligne pour travailler avec Docker :
 - *Play with Docker* : Un environnement en ligne pour tester Docker sans installation. Play with Docker • https://labs.play-with-docker.com/
 - *Docker Hub* : Un registre d'images Docker où vous pouvez trouver et partager des images. Docker Hub • https://hub.docker.com/
 
-*Exemple de Docker Image à Runner*
-Pour exécuter un serveur Apache et phpMyAdmin, vous pouvez utiliser les commandes suivantes :
+# Exemple basique d'une image Docker légère avec Play with Docker
 
-*Exécution d'Apache*
-bash
-docker run -d -p 80:80 httpd
+Voici un exemple simple avec l'image **Alpine Linux**, une image minimaliste et légère disponible sur Docker Hub.
 
+---
 
-*Exécution de phpMyAdmin*
-bash
-docker run --name myadmin -d --link mysql_db:db -p 8080:80 phpmyadmin/phpmyadmin
+## Étape 1 : Tirer et exécuter l'image Alpine
 
+1. Accédez à [Play with Docker](https://labs.play-with-docker.com) et démarrez une session en cliquant sur **Start**.
+2. Une fois dans le terminal, exécutez les commandes suivantes pour tirer et exécuter l'image Alpine :
 
-Avec ces commandes, vous pouvez facilement mettre en place un environnement de développement avec Apache et phpMyAdmin.
+   ```bash
+   docker pull alpine
+   docker run --name alpine-container -it alpine sh
+   ```
+* `docker pull alpine` : Télécharge l'image Alpine depuis Docker Hub.
+* `docker run --name alpine-container -it alpine sh` : Lance un conteneur interactif basé sur Alpine avec un shell (sh).
+
+Une fois la commande exécutée, vous serez directement connecté au shell du conteneur Alpine. Voici quelques commandes simples à exécuter pour vérifier son fonctionnement :
+
+1. **Vérifier la version d'Alpine** :
+```
+cat /etc/alpine-release
+```
+**Résultat attendu** : La version d'Alpine, par exemple, 3.18.4.
+
+2. **Lister les fichiers dans le conteneur** :
+```
